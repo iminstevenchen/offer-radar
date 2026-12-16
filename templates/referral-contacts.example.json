@@ -1,0 +1,18 @@
+{
+  "Example Corp": [
+    {
+      "name": "Jordan Example",
+      "title": "Senior Data Scientist",
+      "relation": "1st-degree connection",
+      "note": "Former classmate. Happy to answer questions about the team."
+    }
+  ],
+  "Demo Labs": [
+    {
+      "name": "Alex Sample",
+      "title": "University Recruiter",
+      "relation": "Met at campus career fair",
+      "note": "Asked me to follow up after applying."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+# 03. Companies watch list, outreach and Chrome extension
+
+## Companies watch list (`companies.js`)
+
+A factory: `require("./companies.js")(dataDir)` returns list, add, remove and check functions backed by `data/companies.json`.
+
+### ATS adapters
+
+Detect the applicant tracking system from the careers URL, then call that system's public JSON endpoint. Every adapter returns `[{ id, title, location, url, posted }]`.
+
+| ATS | URL pattern | Endpoint idea |
+|---|---|---|
+| Greenhouse | `*.greenhouse.io/<token>` | `boards-api.greenhouse.io/v1/boards/<token>/jobs` |
+| Lever | `jobs.lever.co/<token>` | `api.lever.co/v0/postings/<token>?mode=json` |
+| Ashby | `jobs.ashbyhq.com/<token>` | `api.ashbyhq.com/posting-api/job-board/<token>` |
+| SmartRecruiters | `*.smartrecruiters.com/<token>` | `api.smartrecruiters.com/v1/companies/<token>/postings`, paged by 100 |
+| Workable | `apply.workable.com/<token>` | POST `apply.workable.com/api/v3/accounts/<token>/jobs` |
+| Workday | `<tenant>.<wdN>.myworkdayjobs.com/<site>` | POST `/wday/cxs/<tenant>/<site>/jobs` with a `searchText` per keyword |
+| Oracle HCM | `*.oraclecloud.com/.../sites/<site>` | experimental |
+| Other | generic | may fail on JavaScript-heavy pages; say so in the UI |
+
+Public endpoints can change without notice. Treat every adapter as best-effort and show clear errors ("timed out", "returned 403") instead of failing silently. Use a request timeout (15 seconds worked well).
+
+### Filtering
+
+Keep a posting when its title matches an **include** pattern (for example data scientist, analyst, data engineer, machine learning, analytics, statistics, applied scientist). Drop it when it matches an **exclude** pattern (senior, principal, staff, director, manager, lead, intern, level III or IV). Give a boost to level cues such as entry-level, junior, new grad, early career, associate, rotational or development program. Tune these three patterns to your own targets first.
+
+### New-posting logic
+
+1. The first successful check of a company is a silent **baseline**. All current postings become "known".
+2. Later checks compare posting IDs against the known set. Unseen IDs are flagged **NEW** for 7 days.
+3. Each card offers **Add** (creates an `Observe` row through the normal add function, which dedupes) and **Dismiss**.
+
+### Company card actions
+
+Check now, open the LinkedIn jobs search, open the careers page, expand postings, edit the careers URL, remove the company.
+
+## Outreach
+
+Each company card also helps with networking, without sending anything.
+
+- **LinkedIn people-search links** opened in your own signed-in browser: first-degree connections, second-degree connections, alumni of your school, and recruiters. LinkedIn changes its URL parameters from time to time, so test the links when you build them.
+- **Known contacts** from two optional private files (see [`templates/referral-contacts.example.json`](../templates/referral-contacts.example.json)). One button per contact prefills the draft dialog.
+- **Draft-email dialog.** Templates with placeholders for company, role, contact, how you know them and one specific reason you like the team. Buttons: Copy and Open in mail (`mailto:`). It never sends.
+
+Whether you actually have connections at a company requires your signed-in LinkedIn, so that check is done in your browser (by you, or by an assistant you supervise) and the result is then written into your contacts file.
+
+## Chrome extension (Manifest V3)
+
+Files: `manifest.json`, `extract.js`, `content.js`, `background.js`, `popup.html`, `popup.js`, and icons.
+
+### Extraction (`extract.js`)
+
+`jhExtract()` reads the current page in this order:
+
+1. JSON-LD `JobPosting` data.
+2. Site-specific fallbacks for the career sites you use most.
+3. Open Graph tags, the first `h1`, then the page title.
+
+It returns title, company, location, URL, a description, up to 20,000 characters of full text, the sentences that mention sponsorship, and a `noSponsor` flag. Detect sponsorship wording by running the pattern over the **full text**, not only over long sentences, and add the matched context to the list of quoted lines.
+
+### Assessment (`jhAssess`)
+
+Returns a level and a list of reasons.
+
+| Level | Typical triggers |
+|---|---|
+| Red | wording that excludes sponsorship or OPT; closed posting; senior, staff or principal titles; "5+ years" |
+| Yellow | "3 to 4 years"; ambiguous work-authorization wording |
+| Green | entry-level cues |
+
+This is a keyword heuristic and is labelled as one in the UI. Always read the posting.
+
+### Page integration
+
+- `jhLooksLikeJob()` decides whether the page is a job page, so the floating button does not appear everywhere.
+- `content.js` renders a shadow-DOM "+ Job Hub" button and a small panel with the verdict, editable fields and Save.
+- `background.js` relays the save to `POST http://127.0.0.1:4173/api/clip` with the `x-jobhub-token` header. Content scripts do not call the server directly, because of CORS and the origin guard.
+- `popup.html` and `popup.js` show the same verdict and form from the toolbar, plus a field to paste the pairing token (kept in `chrome.storage.local`).
+
+### Install (once)
+
+1. Open `chrome://extensions` and turn on Developer mode.
+2. Choose **Load unpacked** and select the `extension/` folder.
+3. Open the popup and paste the token shown in the Job Hub's Companies tab.
+
+Request host access only for `http://127.0.0.1:4173/*`, plus `activeTab`, `scripting` and `storage`.
+
+### Testing approach
+
+Test the extractor and assessor against saved HTML fixtures of real job pages using a DOM simulator such as jsdom, and test each ATS adapter with recorded JSON responses. Keep fixtures free of personal data.

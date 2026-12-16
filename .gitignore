@@ -1,0 +1,16 @@
+# Your personal Job Hub data. Never commit these.
+applications.json
+applications-data.js
+data/
+clip-token.txt
+referral-contacts.json
+career-fair-contacts.json
+companies.json
+*.backup.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

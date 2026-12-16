@@ -1,0 +1,46 @@
+[
+  {
+    "company": "Example Corp",
+    "role": "Associate Data Scientist (REQ-12345)",
+    "type": "Full-time",
+    "status": "Want to apply",
+    "deadline": "2026-01-15",
+    "location": "Springfield, USA (hybrid)",
+    "industry": "Software",
+    "source": "Employer careers page",
+    "url": "https://careers.example.com/jobs/REQ-12345",
+    "sponsor": "Posting says the employer will consider sponsoring work authorization",
+    "notes": "[2026-01-02] Verified on employer site: master's degree in a quantitative field required, no years of experience stated. Applications accepted for at least 5 business days.",
+    "addedAt": "2026-01-02",
+    "target": true
+  },
+  {
+    "company": "Sample Analytics Inc.",
+    "role": "Junior Data Analyst",
+    "type": "New grad",
+    "status": "Observe",
+    "deadline": "",
+    "location": "Remote",
+    "industry": "Consulting",
+    "source": "Screenshot (job alert digest)",
+    "url": "https://www.linkedin.com/jobs/search/?keywords=Junior%20Data%20Analyst%20Sample%20Analytics",
+    "sponsor": "",
+    "notes": "Link is a search URL, not the real posting. Verify on the employer page before applying.",
+    "addedAt": "2026-01-02"
+  },
+  {
+    "company": "Demo Labs",
+    "role": "Machine Learning Engineer, Early Career",
+    "type": "Full-time",
+    "status": "Applied",
+    "deadline": "",
+    "location": "Metropolis, USA",
+    "industry": "AI / ML",
+    "source": "Career fair",
+    "url": "https://jobs.example.org/demo-labs/ml-engineer-early-career",
+    "sponsor": "Not stated",
+    "notes": "[2026-01-03] Submitted on employer portal. Confirmation email received.",
+    "addedAt": "2026-01-01",
+    "contact": "Alex (recruiter met at the fair)"
+  }
+]

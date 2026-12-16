@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
+
+## [1.0.0] - 2026-12-15
+
+Initial public release of the Job Hub design guide.
+
+### Added
+- Architecture, data model, companies watch list, outreach and Chrome extension documentation.
+- Repeatable AI-assisted workflows: screenshot triage, posting verification, eligibility screening, application assist, inbox triage, company research.
+- Build guide with ordered steps and a kickoff prompt.
+- Templates: example data files and standing instructions for an AI assistant.
+- Skills-and-knowledge map describing the engineering and data skills the project draws on.
+- MIT license, contribution and feedback guidelines.
