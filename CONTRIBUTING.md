@@ -6,7 +6,7 @@ Thank you for taking the time to improve this guide. Feedback from people who ac
 
 - **Report a problem or unclear step.** Open an issue and name the document and section.
 - **Request a feature or workflow.** Open an issue describing the problem you are trying to solve before proposing a solution.
-- **Send a recommendation privately.** Email **chenimin1006@gmail.com** with the subject line `Job Hub Guide: <topic>`.
+- **Send a recommendation privately.** Email **chenimin1006@gmail.com** with the subject line `Offer Radar: <topic>`.
 - **Propose a change.** Fork the repository, make your edit on a branch, and open a pull request with a short description of what changed and why.
 
 ## Guidelines

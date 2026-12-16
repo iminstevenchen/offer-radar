@@ -2,6 +2,11 @@
 
 All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
 
+## [1.0.1] - 2026-12-16
+
+### Changed
+- Renamed the repository from `job-hub-guide` to `offer-radar` and updated titles and references. The system it documents is still called Job Hub.
+
 ## [1.0.0] - 2026-12-15
 
 Initial public release of the Job Hub design guide.

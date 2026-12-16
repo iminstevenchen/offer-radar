@@ -1,14 +1,14 @@
-# Job Hub Guide
+# Offer Radar
 
-**A blueprint for building your own private, local-first job-application command center, with a Chrome clipper, a company watch list and an AI-assisted workflow.**
+**Offer Radar is a blueprint for building your own private, local-first job-application command center, with a Chrome clipper, a company watch list and an AI-assisted workflow.**
 
-![version](https://img.shields.io/badge/version-1.0.0-blue) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--15-informational) ![license](https://img.shields.io/badge/license-MIT-green) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.1-blue) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-informational) ![license](https://img.shields.io/badge/license-MIT-green) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-lightgrey)
 
 | | |
 |---|---|
 | **Author** | Steven Chen ([@iminstevenchen](https://github.com/iminstevenchen)) |
-| **Version** | 1.0.0 |
-| **Last updated** | 2026-12-15 |
+| **Version** | 1.0.1 |
+| **Last updated** | 2026-12-16 |
 | **Copyright** | © 2026 Steven Chen |
 | **License** | MIT (see [LICENSE](LICENSE)) |
 
@@ -24,7 +24,7 @@ I built Job Hub to fix three things:
 2. **Less manual checking.** A watch list that looks at company career sites for new postings, and a browser extension that reads a posting and tells me whether it is worth my time.
 3. **Safer decisions.** Every screening step records where a fact came from, and nothing is ever submitted or emailed without a human pressing the final button.
 
-This repository is the **design guide** for that system. It explains the architecture, the data model and the workflows in enough detail that you (or an AI coding assistant working with you) can build your own version.
+This repository, **Offer Radar**, is the **design guide** for that system, which I call Job Hub. It explains the architecture, the data model and the workflows in enough detail that you (or an AI coding assistant working with you) can build your own version.
 
 > **Scope note.** This repository documents the design and how to rebuild it. It does not include my personal data, my contacts or my private implementation. You create your own data (see [Make it yours](docs/05-make-it-yours.md)).
 
@@ -52,7 +52,7 @@ It is **not** an auto-apply bot, and it will not become one. If you want a tool 
 ## What is inside
 
 ```
-job-hub-guide/
+offer-radar/
 ├── README.md                     you are here
 ├── LICENSE                       MIT, © 2026 Steven Chen
 ├── CHANGELOG.md                  dated release notes
