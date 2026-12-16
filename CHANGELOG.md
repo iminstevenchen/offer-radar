@@ -2,6 +2,11 @@
 
 All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
 
+## [1.5.0] - 2026-12-16
+
+### Added
+- Traditional Chinese (Taiwan) edition: `README.zh-TW.md` and `docs/zh-TW/` (all seven docs), with a language switch link at the top of the English README.
+
 ## [1.4.1] - 2026-12-16
 
 ### Added

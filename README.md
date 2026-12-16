@@ -7,7 +7,9 @@
 
 A blueprint for building your own private, local-first job-search command center, with a Chrome clipper, a company watch list and human-in-the-loop AI workflows.
 
-![version](https://img.shields.io/badge/version-1.4.1-12B3A8?style=flat-square) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-2F5BFF?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-E4308F?style=flat-square) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-1B1B19?style=flat-square) ![deps](https://img.shields.io/badge/dependencies-0-FF7A1A?style=flat-square) ![local](https://img.shields.io/badge/data-100%25%20local-12B3A8?style=flat-square)
+![version](https://img.shields.io/badge/version-1.5.0-12B3A8?style=flat-square) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-2F5BFF?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-E4308F?style=flat-square) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-1B1B19?style=flat-square) ![deps](https://img.shields.io/badge/dependencies-0-FF7A1A?style=flat-square) ![local](https://img.shields.io/badge/data-100%25%20local-12B3A8?style=flat-square)
+
+**English** · [繁體中文](README.zh-TW.md)
 
 [**Why**](#why-this-exists) · [**How it works**](#how-it-works) · [**Features**](#features) · [**Quick start**](#quick-start) · [**Docs**](#whats-inside) · [**Feedback**](#feedback-and-recommendations)
 
@@ -18,7 +20,7 @@ A blueprint for building your own private, local-first job-search command center
 | | |
 |---|---|
 | **Author** | Steven Chen ([@iminstevenchen](https://github.com/iminstevenchen)) |
-| **Version** | 1.4.1 |
+| **Version** | 1.5.0 |
 | **Last updated** | 2026-12-16 |
 | **Copyright** | © 2026 Steven Chen |
 | **License** | MIT (see [LICENSE](LICENSE)) |
@@ -153,6 +155,7 @@ offer-radar/
 │   ├── 05-make-it-yours.md            what you must personalise yourself
 │   ├── 06-build-guide.md              step-by-step build order
 │   └── 07-skills-and-knowledge.md     skills used and the knowledge behind them
+│   └── zh-TW/                         Traditional Chinese translations of the docs
 └── templates/
     ├── applications.example.json
     ├── applications.schema.json
