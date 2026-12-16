@@ -37,6 +37,17 @@ Keep a posting when its title matches an **include** pattern (for example data s
 
 Check now, open the LinkedIn jobs search, open the careers page, expand postings, edit the careers URL, remove the company.
 
+## Job aggregators as a lead source
+
+A job aggregator (a public board that lists postings from many employers) is a good source of leads, but it is a different kind of source from a company's own careers page. Treat it with these rules.
+
+1. **Check the rules first.** Read the site's `robots.txt` and terms of use before any automated read. Many aggregators publish no API or feed, and some forbid scraping. If the terms do not allow automated reading, do not automate it.
+2. **Prefer what the site offers.** Use its saved-search alerts, email digests or RSS if it has them. Point the alert emails at the inbox your tracker already checks, and let the tool turn each alert into a lead.
+3. **Otherwise use your own browser at human pace.** Open the board yourself, filter by your targets, and clip the interesting rows with the extension, or let an assistant you supervise read the page you have open. Do not run a headless crawler against it.
+4. **A listing is a lead, not a fact.** Aggregators lag, repost old jobs and drop the sponsorship line. Before a row leaves `Observe`, open the employer's own posting and confirm that it is still open, the exact title and ID, the location, and the work-authorization wording.
+5. **Dedupe through the normal add function.** Rows from an aggregator go through the same URL normalization as everything else (see [data model](02-data-model.md)). Prefer the employer's URL over the aggregator's URL when you have both.
+6. **Record the source.** Put the aggregator in the `source` field so that you can later tell which sources produce jobs you actually apply to, and drop the ones that do not.
+
 ## Outreach
 
 Each company card also helps with networking, without sending anything.

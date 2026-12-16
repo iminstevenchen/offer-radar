@@ -2,6 +2,11 @@
 
 All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
 
+## [1.4.0] - 2026-12-16
+
+### Added
+- Docs: "Job aggregators as a lead source" in the companies guide. It covers checking robots.txt and terms first, using alerts or feeds when the site offers them, supervised use of your own browser otherwise, treating listings as leads to verify on the employer site, deduping, and recording the source.
+
 ## [1.3.1] - 2026-12-16
 
 ### Changed
