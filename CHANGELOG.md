@@ -2,6 +2,11 @@
 
 All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
 
+## [1.4.1] - 2026-12-16
+
+### Added
+- Workflows: "Audit checklist for ranking and filters" (seven logic checks for priority, top picks, sorting and progress).
+
 ## [1.4.0] - 2026-12-16
 
 ### Added

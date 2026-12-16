@@ -68,3 +68,15 @@ Search employee reviews and the company's public sponsorship history, and recent
 - Keep notes dated and append-only so history is never lost.
 
 Ready-to-use standing instructions are in [`templates/claude-project-instructions.md`](../templates/claude-project-instructions.md).
+
+## Audit checklist for ranking and filters
+
+Run this after you add many rows or change the scoring. Each item is a bug that shows up in real use.
+
+1. **Operator precedence in "top picks".** `type !== "PhD" && prio === "P1" || prio === "P2"` lets every P2 through, PhD rows included. Wrap the priority test in parentheses.
+2. **Leads are not picks.** A "worth applying" list should only show rows you decided to pursue (`Want to apply`). Rows in `Observe` have not been verified, and they crowd out real picks.
+3. **Expired postings with no date.** If a posting has no deadline but its note says expired or closed, mark it `Closed`. Otherwise it keeps a high priority forever.
+4. **Unscored rows and urgency.** A row with no fit score should not skip the deadline bonus. Give it a neutral default score so a deadline in the next few days can still lift it.
+5. **Sorting with missing values.** `a.days - b.days` returns NaN when a date is missing, which breaks the order. Use `(a.days ?? Infinity)`.
+6. **Progress denominators.** If leads are counted as "not applied yet", the progress percentage drops every time you import a list. Decide whether leads belong in the denominator and say so on screen.
+7. **Mixed default view.** A default filter that merges `Want to apply` and `Observe` hides the difference. Sort by status first, or make the default `Want to apply`.
