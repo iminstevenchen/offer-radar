@@ -2,6 +2,15 @@
 
 All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
 
+## [1.2.0] - 2026-12-16
+
+### Added
+- `assets/`: animated radar banner, feature cards, status pipeline strip and divider, each in light and dark variants.
+
+### Changed
+- README restyled with a Swiss-grid look, colour-matched badges and emoji-free headings.
+- Confidentiality review: no personal data, tokens or real application records in the repo or its history.
+
 ## [1.1.0] - 2026-12-16
 
 ### Changed

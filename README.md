@@ -1,14 +1,15 @@
 <div align="center">
 
-# 📡 Offer Radar
-
-### Track every role. Screen every posting. Apply on your terms.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="Offer Radar: track every role, screen every posting, apply on your terms" src="assets/banner-light.svg">
+</picture>
 
 A blueprint for building your own private, local-first job-search command center, with a Chrome clipper, a company watch list and human-in-the-loop AI workflows.
 
-![version](https://img.shields.io/badge/version-1.1.0-blue) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-informational) ![license](https://img.shields.io/badge/license-MIT-green) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-lightgrey) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen) ![local](https://img.shields.io/badge/data-100%25%20local-success)
+![version](https://img.shields.io/badge/version-1.2.0-12B3A8?style=flat-square) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-2F5BFF?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-E4308F?style=flat-square) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-1B1B19?style=flat-square) ![deps](https://img.shields.io/badge/dependencies-0-FF7A1A?style=flat-square) ![local](https://img.shields.io/badge/data-100%25%20local-12B3A8?style=flat-square)
 
-[**Why**](#-why-this-exists) · [**How it works**](#-how-it-works) · [**Features**](#-features) · [**Quick start**](#-quick-start) · [**Docs**](#-whats-inside) · [**Feedback**](#-feedback-and-recommendations)
+[**Why**](#why-this-exists) · [**How it works**](#how-it-works) · [**Features**](#features) · [**Quick start**](#quick-start) · [**Docs**](#whats-inside) · [**Feedback**](#feedback-and-recommendations)
 
 </div>
 
@@ -17,12 +18,12 @@ A blueprint for building your own private, local-first job-search command center
 | | |
 |---|---|
 | **Author** | Steven Chen ([@iminstevenchen](https://github.com/iminstevenchen)) |
-| **Version** | 1.1.0 |
+| **Version** | 1.2.0 |
 | **Last updated** | 2026-12-16 |
 | **Copyright** | © 2026 Steven Chen |
 | **License** | MIT (see [LICENSE](LICENSE)) |
 
-## 🎯 Why this exists
+## Why this exists
 
 A serious job search is a data-management problem. In one season I tracked more than a hundred roles across LinkedIn, school portals, company career sites, recruiter emails and career-fair notes. Spreadsheets drifted out of date, deadlines slipped, and I kept spending hours on postings that quietly excluded visa sponsorship.
 
@@ -36,7 +37,16 @@ This repository documents the design so you, or an AI coding assistant working w
 
 > **Scope note.** This is a design guide. It does not include my personal data, my contacts or my private implementation. You create your own data (see [Make it yours](docs/05-make-it-yours.md)).
 
-## 🧭 How it works
+## How it works
+
+Every role moves through one status pipeline.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
+  <img alt="Status pipeline from Observe to Offer" src="assets/pipeline-light.svg">
+</picture>
+
+The full flow, including how a role enters the pipeline:
 
 ```mermaid
 flowchart LR
@@ -68,22 +78,28 @@ flowchart TB
     YOU((You)) ==> |decide, submit, send| UI
 ```
 
-## ✨ Features
+## Features
 
-| | Feature | What it does |
-|---|---|---|
-| 📋 | **Pipeline tracker** | One row per role, a clear status pipeline, deadlines, dated notes and automatic backups. |
-| 📡 | **Company watch list** | Reads public applicant-tracking-system endpoints (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Workday, Oracle). The first check is a baseline, later checks flag **NEW** for 7 days. |
-| 🧩 | **Chrome clipper** | Reads the posting you are on, quotes the sponsorship sentence it finds, gives a red, yellow or green verdict and saves the job with one click. |
-| 🤝 | **Outreach helpers** | LinkedIn people-search links per company, a contacts list and a draft-email dialog that never sends. |
-| 🛡️ | **Safe by design** | Binds to `127.0.0.1`, pairs the extension with a secret token, writes files atomically and backs up before every edit. |
-| 🤖 | **AI-assisted workflows** | Repeatable procedures for screenshot triage, posting verification, inbox review and company research, with hard stop points. |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg">
+  <img alt="Six features: pipeline tracker, company watch list, Chrome clipper, outreach helpers, safe by design, AI workflows" src="assets/features-light.svg">
+</picture>
+
+The watch list reads the public applicant-tracking-system endpoints of Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Workday and Oracle. The first check is a baseline. Later checks flag **NEW** for 7 days.
 
 ### What it is not
 
 It is not an auto-apply bot and it will not become one. The system prepares, you decide.
 
-## 🚀 Quick start
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img alt="" src="assets/divider-light.svg">
+</picture>
+</div>
+
+## Quick start
 
 1. Read [Architecture](docs/01-architecture.md) and [Data model](docs/02-data-model.md) (about 10 minutes).
 2. Copy `templates/applications.example.json` into your own project folder as `applications.json`.
@@ -93,14 +109,22 @@ It is not an auto-apply bot and it will not become one. The system prepares, you
 
 Requirements: Node.js 18+, Google Chrome, and an AI coding assistant with access to a project folder. Email, calendar and browser connectors speed up the workflows but the app runs without them.
 
-## 👥 Who it is for
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img alt="" src="assets/divider-light.svg">
+</picture>
+</div>
+
+## Who it is for
 
 - **New graduates and graduate students** running a high-volume search who need structure.
 - **International students (F-1, OPT, STEM OPT)** who must screen for sponsorship and E-Verify early. The screening rules are optional and easy to edit or remove.
 - **Career-center staff and peer mentors** who want a reference workflow to share.
 - **Developers** who want a practical example of a zero-dependency Node app, a Manifest V3 extension and human-in-the-loop AI automation.
 
-## 💡 How it helps
+## How it helps
 
 | Problem | What the system does |
 |---|---|
@@ -112,7 +136,7 @@ Requirements: Node.js 18+, Google Chrome, and an AI coding assistant with access
 | Lost history | Dated, append-only notes and backups before every edit |
 | Privacy worries | Loopback-only server, secret-paired extension, no cloud, no accounts |
 
-## 🗂️ What's inside
+## What's inside
 
 ```
 offer-radar/
@@ -120,6 +144,7 @@ offer-radar/
 ├── LICENSE                            MIT, © 2026 Steven Chen
 ├── CHANGELOG.md                       dated release notes
 ├── CONTRIBUTING.md                    how to send feedback or recommendations
+├── assets/                            banner, feature cards, pipeline strip (light and dark SVG)
 ├── docs/
 │   ├── 01-architecture.md             components, folder layout, security model
 │   ├── 02-data-model.md               schema, statuses, dedupe rules
@@ -135,7 +160,7 @@ offer-radar/
     └── kickoff-prompt.md
 ```
 
-## 🧱 Design principles
+## Design principles
 
 - **Zero dependencies.** Node built-ins only (`http`, `fs`, `crypto`). Nothing to install, nothing to audit.
 - **Local-first.** Your data stays on your machine.
@@ -152,13 +177,21 @@ Data modeling · REST API design · security engineering for local tools · inte
 
 </details>
 
-## 👤 About the author
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <img alt="" src="assets/divider-light.svg">
+</picture>
+</div>
+
+## About the author
 
 I'm Steven Chen, a graduate student in the Master of Science in Data Science program at Vanderbilt University. I built this system as a working tool for my own job search, then documented the design so others can reuse the approach. I like to model the data first, automate the boring parts, keep a person in charge of consequential actions and write the rules down so they are repeatable.
 
 I designed the system and its rules, and I built it with AI-assisted development (Claude), reviewing and testing the output at each step. The workflows in this guide describe that collaboration honestly, including where the AI must stop and ask.
 
-## 📬 Feedback and recommendations
+## Feedback and recommendations
 
 I welcome suggestions, corrections and ideas.
 
@@ -168,10 +201,10 @@ I welcome suggestions, corrections and ideas.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 This guide is general information, not legal or immigration advice. Work-authorization rules (OPT, STEM OPT, H-1B, E-Verify) change and depend on your situation. Confirm them with your school's international student office and the employer. Review sites and third-party data used in the workflows can be incomplete or out of date. Verify before you rely on them.
 
-## 📄 License and copyright
+## License and copyright
 
 Copyright © 2026 Steven Chen. Released under the [MIT License](LICENSE). You may use, copy, modify and share this material, provided the copyright notice and license text are kept.
