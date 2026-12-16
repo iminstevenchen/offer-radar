@@ -2,6 +2,11 @@
 
 All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
 
+## [1.1.0] - 2026-12-16
+
+### Changed
+- Redesigned the README: centered header, badges, navigation links, flow and architecture diagrams, feature table, collapsible skills summary.
+
 ## [1.0.1] - 2026-12-16
 
 ### Changed
