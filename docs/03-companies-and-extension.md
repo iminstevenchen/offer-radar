@@ -19,6 +19,8 @@ Detect the applicant tracking system from the careers URL, then call that system
 | Oracle HCM | `*.oraclecloud.com/.../sites/<site>` | experimental |
 | Other | generic | may fail on JavaScript-heavy pages; say so in the UI |
 
+Be a polite client. Check on demand, or at most once or twice a day, one company at a time with a short pause between requests, and send a `User-Agent` that names the tool. Read each site's terms of use before you automate against it. The public job-board APIs listed above are published for this kind of reading. Signed-in sites such as LinkedIn are not, so the tool only opens them in your own browser and never scrapes them.
+
 Public endpoints can change without notice. Treat every adapter as best-effort and show clear errors ("timed out", "returned 403") instead of failing silently. Use a request timeout (15 seconds worked well).
 
 ### Filtering

@@ -2,6 +2,24 @@
 
 All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
 
+## [1.3.0] - 2026-12-16
+
+### Security
+- Documented that every route is guarded: Host check on every request, `x-requested-with: jobapp` and an Origin check on every non-GET request, and the extension token on `/api/clip` routes.
+- Added a `guard(req)` example, a length check before `crypto.timingSafeEqual`, and the advice to pin the extension Origin to your own extension ID.
+
+### Fixed
+- URL dedupe now describes the real rule: keep every query parameter except tracking ones, sort them, and canonicalize LinkedIn links. Dropping the whole query string merges different Greenhouse, iCIMS and Taleo jobs.
+- The safe-edit example now makes the backup it describes, uses today's date for `addedAt`, and catches duplicates inside the same batch.
+
+### Added
+- Optional `history` field for status changes, with funnel metrics and a Ghosted rule.
+- `templates/applications.schema.json` (JSON Schema draft 2020-12).
+- Polite-client and terms-of-use guidance for the watch list, plus a matching README disclaimer sentence.
+- Build guide: stricter Step 2 "Done when" and two new common pitfalls.
+- `.gitignore`: backups, temp files, env files, `extension-id.txt`, and résumé or export files.
+- Assistant instructions: keep job-ID parameters and append to `history`.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

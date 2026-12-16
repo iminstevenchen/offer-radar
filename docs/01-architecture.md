@@ -34,23 +34,49 @@ Web/
 
 ```
 Browser (UI) ───────────────▶ server.js ──▶ applications.json ──▶ build-tracker.js ──▶ applications-data.js
-Chrome extension ─ background ▶ server.js   (token + origin check)
+Chrome extension ─ background ▶ server.js   (Host, Origin and token checks)
 server.js ─▶ companies.js ─▶ public ATS endpoints (only when you press "Check")
 ```
 
 ## Security model
 
-The app is designed to be boring and safe.
+The app is designed to be boring and safe. Every route is guarded, not only the extension routes. Any web page open in the same browser can send requests to `127.0.0.1`, so binding to loopback alone is not enough.
 
 1. **Bind to loopback only.** `server.listen(4173, "127.0.0.1")`. Nothing on your network can reach it.
-2. **Guard the extension routes.** Only `/api/clip` and `/api/clip/ping` accept extension traffic, and only when:
-   - the `Origin` matches `^chrome-extension://[a-p]{32}$`, and
-   - the `x-jobhub-token` header equals the secret in `data/clip-token.txt`, compared with `crypto.timingSafeEqual`.
-3. **Generate the secret locally** with `crypto.randomBytes` on first run. It never leaves your machine except when you paste it into the extension.
-4. **Write files atomically.** Write to a temp file, then rename.
-5. **Never trust client paths.** The API accepts data, not file paths.
-6. **No outbound calls by default.** Network access happens only when you press Check on the watch list, and only to the career sites you configured.
-7. **No auto-send, no auto-submit.** The email dialog copies text or opens `mailto:`. It does not send.
+2. **Check the Host header on every request.** Refuse any `Host` other than `127.0.0.1:4173` or `localhost:4173`. This blocks DNS rebinding, where an attacker's domain is pointed at `127.0.0.1` so the browser treats your API as its own.
+3. **Require a custom header on every non-GET request.** The request must carry `x-requested-with: jobapp`, and its `Origin`, if present, must be the app itself. A custom header forces a CORS preflight that other websites cannot pass, so they cannot send cross-site writes.
+4. **Guard the extension routes more tightly.** `/api/clip` and `/api/clip/ping` accept extension traffic only when:
+   - the `Origin` is the extension's origin, and
+   - the `x-jobhub-token` header equals the secret in `data/clip-token.txt`, compared with `crypto.timingSafeEqual` after a length check. The function throws when the two buffers differ in length, so compare lengths first.
+5. **Pin the extension Origin.** A pattern such as `^chrome-extension://[a-p]{32}$` accepts any extension ID. Once your extension is loaded, copy its ID from `chrome://extensions` and compare against that exact origin instead. The token still applies on top.
+6. **Generate the secret locally** with `crypto.randomBytes` on first run. It never leaves your machine except when you paste it into the extension.
+7. **Write files atomically.** Write to a temp file, then rename.
+8. **Never trust client paths.** The API accepts data, not file paths.
+9. **No outbound calls by default.** Network access happens only when you press Check on the watch list, and only to the career sites you configured.
+10. **No auto-send, no auto-submit.** The email dialog copies text or opens `mailto:`. It does not send.
+
+### Guard example
+
+Call it first in the request handler: `const denied = guard(req, token); if (denied) { res.writeHead(denied); return res.end(); }`.
+
+```js
+const crypto = require("crypto");
+const HOSTS = ["127.0.0.1:4173", "localhost:4173"];
+const EXT_ORIGIN = "chrome-extension://<your-extension-id>"; // pin it once the extension is loaded
+
+function guard(req, token) { // returns 0 when allowed, otherwise an HTTP status
+  if (!HOSTS.includes(req.headers.host)) return 403;
+  const origin = req.headers.origin;
+  if (req.url.startsWith("/api/clip")) {
+    const sent = Buffer.from(req.headers["x-jobhub-token"] || ""), want = Buffer.from(token);
+    const tokenOk = sent.length === want.length && crypto.timingSafeEqual(sent, want);
+    return origin === EXT_ORIGIN && tokenOk ? 0 : 403;
+  }
+  if (req.method === "GET") return 0;
+  const sameOrigin = !origin || origin === `http://${req.headers.host}`;
+  return req.headers["x-requested-with"] === "jobapp" && sameOrigin ? 0 : 403;
+}
+```
 
 ## Why zero dependencies
 

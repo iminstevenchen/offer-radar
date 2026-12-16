@@ -12,7 +12,7 @@ Create `build-tracker.js` and an `applications.json` with three fictional rows (
 
 Create `server.js` (built-ins only) serving `app.html` and the applications API on `127.0.0.1:4173`. Add a one-click launcher. Implement `addApp` with URL normalization and a 409 on duplicates.
 
-**Done when:** you can add, edit and list rows through the API, and a duplicate add is refused.
+**Done when:** you can add, edit and list rows through the API, a duplicate add is refused, a request with a wrong `Host` header or a cross-site `Origin` is refused, and two URLs that differ only by a job-ID parameter (for example `gh_jid`) are **not** treated as duplicates.
 
 ## Step 3: Pipeline UI
 
@@ -58,4 +58,6 @@ Paste [`templates/kickoff-prompt.md`](../templates/kickoff-prompt.md) into your 
 - Treating search-result links as final posting URLs.
 - Forgetting to restart the server after replacing `server.js`.
 - Trusting a heuristic verdict instead of reading the posting.
+- Guarding only the extension routes. Every route needs the Host check, and every non-GET route needs the custom header and an Origin check.
+- Dropping the whole query string when normalizing URLs. Greenhouse, iCIMS and Taleo keep the job ID there, so different jobs get merged.
 - Committing personal data. Use the `.gitignore` provided.

@@ -8,8 +8,9 @@ You help me run my job search through my local Job Hub. You edit data and prepar
 
 ## Always
 
-- Before changing `applications.json`, copy it to `data/backups/applications-before-<reason>-<date>.json`. Then edit, then run the build step.
-- Skip duplicates (normalized URL, or company plus role).
+- Before changing `applications.json`, copy it to `data/backups/applications-before-<reason>-<date>-<timestamp>.json`. Then edit, then run the build step.
+- Skip duplicates (normalized URL, or company plus role). Keep job-ID query parameters when normalizing, such as `gh_jid`, and drop only tracking parameters.
+- When a row's status changes, append `{ "status": ..., "date": "YYYY-MM-DD" }` to its `history`.
 - Append dated notes in the form `[YYYY-MM-DD] ...`. Never overwrite or delete my notes.
 - Put the source of every verified fact in the note (page, date, exact wording for sponsorship statements).
 - State clearly when something could not be verified, and do not guess.

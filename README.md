@@ -7,7 +7,7 @@
 
 A blueprint for building your own private, local-first job-search command center, with a Chrome clipper, a company watch list and human-in-the-loop AI workflows.
 
-![version](https://img.shields.io/badge/version-1.2.0-12B3A8?style=flat-square) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-2F5BFF?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-E4308F?style=flat-square) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-1B1B19?style=flat-square) ![deps](https://img.shields.io/badge/dependencies-0-FF7A1A?style=flat-square) ![local](https://img.shields.io/badge/data-100%25%20local-12B3A8?style=flat-square)
+![version](https://img.shields.io/badge/version-1.3.0-12B3A8?style=flat-square) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-2F5BFF?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-E4308F?style=flat-square) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-1B1B19?style=flat-square) ![deps](https://img.shields.io/badge/dependencies-0-FF7A1A?style=flat-square) ![local](https://img.shields.io/badge/data-100%25%20local-12B3A8?style=flat-square)
 
 [**Why**](#why-this-exists) · [**How it works**](#how-it-works) · [**Features**](#features) · [**Quick start**](#quick-start) · [**Docs**](#whats-inside) · [**Feedback**](#feedback-and-recommendations)
 
@@ -18,7 +18,7 @@ A blueprint for building your own private, local-first job-search command center
 | | |
 |---|---|
 | **Author** | Steven Chen ([@iminstevenchen](https://github.com/iminstevenchen)) |
-| **Version** | 1.2.0 |
+| **Version** | 1.3.0 |
 | **Last updated** | 2026-12-16 |
 | **Copyright** | © 2026 Steven Chen |
 | **License** | MIT (see [LICENSE](LICENSE)) |
@@ -134,7 +134,7 @@ Requirements: Node.js 18+, Google Chrome, and an AI coding assistant with access
 | Stale or fake links | Workflow requires the employer's own page, real URL, requisition ID and date |
 | Awkward outreach | Search links, a contacts list and drafts that are never sent for you |
 | Lost history | Dated, append-only notes and backups before every edit |
-| Privacy worries | Loopback-only server, secret-paired extension, no cloud, no accounts |
+| Privacy worries | Loopback-only server with Host and Origin checks, secret-paired extension, no cloud, no accounts |
 
 ## What's inside
 
@@ -155,6 +155,7 @@ offer-radar/
 │   └── 07-skills-and-knowledge.md     skills used and the knowledge behind them
 └── templates/
     ├── applications.example.json
+    ├── applications.schema.json
     ├── referral-contacts.example.json
     ├── claude-project-instructions.md
     └── kickoff-prompt.md
@@ -203,7 +204,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## Disclaimer
 
-This guide is general information, not legal or immigration advice. Work-authorization rules (OPT, STEM OPT, H-1B, E-Verify) change and depend on your situation. Confirm them with your school's international student office and the employer. Review sites and third-party data used in the workflows can be incomplete or out of date. Verify before you rely on them.
+This guide is general information, not legal or immigration advice. Work-authorization rules (OPT, STEM OPT, H-1B, E-Verify) change and depend on your situation. Confirm them with your school's international student office and the employer. Review sites and third-party data used in the workflows can be incomplete or out of date. Verify before you rely on them. Respect each site's terms of use: the public job-board APIs this guide reads are published for that purpose, and signed-in sites such as LinkedIn are only opened in your own browser and never scraped.
 
 ## License and copyright
 

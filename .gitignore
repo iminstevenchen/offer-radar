@@ -14,3 +14,17 @@ Thumbs.db
 .vscode/
 .idea/
 node_modules/
+
+# Backups, temp files and secrets
+backups/
+*.tmp
+.env
+.env.*
+extension-id.txt
+
+# Resume and export files (keep templates/*.csv)
+*.pdf
+*.docx
+*.xlsx
+*.csv
+!templates/*.csv

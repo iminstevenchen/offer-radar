@@ -41,6 +41,20 @@
     "sponsor": "Not stated",
     "notes": "[2026-01-03] Submitted on employer portal. Confirmation email received.",
     "addedAt": "2026-01-01",
-    "contact": "Alex (recruiter met at the fair)"
+    "contact": "Alex (recruiter met at the fair)",
+    "history": [
+      {
+        "status": "Observe",
+        "date": "2026-01-02"
+      },
+      {
+        "status": "Want to apply",
+        "date": "2026-01-03"
+      },
+      {
+        "status": "Applied",
+        "date": "2026-01-05"
+      }
+    ]
   }
 ]
