@@ -7,7 +7,7 @@
 
 A blueprint for building your own private, local-first job-search command center, with a Chrome clipper, a company watch list and human-in-the-loop AI workflows.
 
-![version](https://img.shields.io/badge/version-1.3.0-12B3A8?style=flat-square) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-2F5BFF?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-E4308F?style=flat-square) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-1B1B19?style=flat-square) ![deps](https://img.shields.io/badge/dependencies-0-FF7A1A?style=flat-square) ![local](https://img.shields.io/badge/data-100%25%20local-12B3A8?style=flat-square)
+![version](https://img.shields.io/badge/version-1.3.1-12B3A8?style=flat-square) ![last updated](https://img.shields.io/badge/last%20updated-2026--12--16-2F5BFF?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-E4308F?style=flat-square) ![stack](https://img.shields.io/badge/stack-Node.js%20%7C%20Chrome%20MV3%20%7C%20vanilla%20JS-1B1B19?style=flat-square) ![deps](https://img.shields.io/badge/dependencies-0-FF7A1A?style=flat-square) ![local](https://img.shields.io/badge/data-100%25%20local-12B3A8?style=flat-square)
 
 [**Why**](#why-this-exists) · [**How it works**](#how-it-works) · [**Features**](#features) · [**Quick start**](#quick-start) · [**Docs**](#whats-inside) · [**Feedback**](#feedback-and-recommendations)
 
@@ -18,7 +18,7 @@ A blueprint for building your own private, local-first job-search command center
 | | |
 |---|---|
 | **Author** | Steven Chen ([@iminstevenchen](https://github.com/iminstevenchen)) |
-| **Version** | 1.3.0 |
+| **Version** | 1.3.1 |
 | **Last updated** | 2026-12-16 |
 | **Copyright** | © 2026 Steven Chen |
 | **License** | MIT (see [LICENSE](LICENSE)) |
@@ -208,4 +208,14 @@ This guide is general information, not legal or immigration advice. Work-authori
 
 ## License and copyright
 
-Copyright © 2026 Steven Chen. Released under the [MIT License](LICENSE). You may use, copy, modify and share this material, provided the copyright notice and license text are kept.
+Copyright © 2026 Steven Chen. Released under the [MIT License](LICENSE).
+
+**You may** use, copy, modify, share and build on this material, including commercially.
+**You must** keep the copyright notice and the license text with any copy or substantial portion. If you publish something derived from this guide, a visible credit such as "based on offer-radar by Steven Chen" with a link back is requested and appreciated.
+**You may not** present this guide as your own original work or remove the author's name. The license is provided as is, with no warranty.
+
+The license covers only the original text, diagrams, templates and assets in this repository. It does not change the license of any other project mentioned here. Those belong to their own authors and stay under their own terms.
+
+## Acknowledgements
+
+This guide was written with [career-ops](https://github.com/santifer/career-ops) by santifer in mind, another open-source job-search system (MIT License). No files from career-ops are copied into this repository. Please read its license and trademark policy before reusing its code or name.

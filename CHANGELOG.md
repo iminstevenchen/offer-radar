@@ -2,6 +2,12 @@
 
 All notable changes to this guide are recorded here. Dates are `YYYY-MM-DD`.
 
+## [1.3.1] - 2026-12-16
+
+### Changed
+- License section now spells out what MIT allows and requires, asks for visible credit on derivative work, and states that the license covers only original material.
+- Added an Acknowledgements section crediting career-ops (MIT) and confirming no files were copied from it.
+
 ## [1.3.0] - 2026-12-16
 
 ### Security
